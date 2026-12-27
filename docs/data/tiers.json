@@ -19,6 +19,15 @@
    "retired": []
   },
   {
+   "uuid": "45a9b20a7f8c4c42b518467798752081",
+   "name": "ikbenietkeyon_",
+   "region": "EU",
+   "tiers": {
+    "spearmace": "LT3"
+   },
+   "retired": []
+  },
+  {
    "uuid": "6546c3c77d7f4b9eb201617e01366ccb",
    "name": "lxstwind",
    "region": "EU",
