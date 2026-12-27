@@ -1,0 +1,25 @@
+name: Build mod
+on:
+  workflow_dispatch:
+  push:
+    paths: ["mod/**", ".github/workflows/build-mod.yml"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "9.2.1" }
+      - run: gradle build --no-daemon
+        working-directory: mod
+      - name: Publish the jar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp mod/build/libs/speartiers-tagger-1.0.0.jar speartiers-tagger.jar
+          gh release view tagger >/dev/null 2>&1 || gh release create tagger --title "Tier Tagger" --notes "Fabric 1.21.11. Needs Fabric API." --latest
+          gh release upload tagger speartiers-tagger.jar --clobber
