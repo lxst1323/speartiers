@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpearTiers</title>
+<link rel="icon" href="icons/logo.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10161f;color:#cbd5e1;font:16px/1.4 system-ui,Segoe UI,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 14px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:22px;border:1px solid #1f2937;border-radius:14px;padding:14px 22px}
+.logo{font-weight:900;font-style:italic;font-size:28px;color:#fbbf24;text-shadow:2px 2px 0 #7c4a12;display:flex;gap:8px;align-items:center}
+.logo img{width:32px;height:32px;image-rendering:pixelated}
+nav{display:flex;flex-wrap:wrap;gap:22px;flex:1;justify-content:center}
+nav a{color:#94a3b8;text-decoration:none;font-weight:600}
+nav a:hover{color:#fff}
+input{background:#1a2230;border:1px solid #2a3547;border-radius:20px;color:#fff;padding:9px 16px;font:inherit;min-width:0}
+.tabs{display:flex;gap:6px;margin-top:42px;overflow-x:auto}
+.tab{background:none;border:1px solid #1f2937;border-bottom:3px solid transparent;border-radius:14px 14px 0 0;color:#64748b;padding:10px 20px;cursor:pointer;font:600 15px system-ui;min-width:110px}
+.tab.on{background:#19212e;color:#fff;border-bottom-color:#fff}
+.tab img,.tab span{display:block;margin:0 auto 4px;width:28px;height:28px;font-size:22px;image-rendering:pixelated}
+main{border:1px solid #1f2937;border-radius:0 14px 14px 14px;background:#121924;padding:20px;min-height:320px}
+.bar{display:flex;justify-content:flex-end;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.btn{background:#1f2937;border:0;color:#e2e8f0;border-radius:8px;padding:10px 16px;cursor:pointer;font:600 14px system-ui}
+.head,.row{display:grid;grid-template-columns:120px 1fr 80px 300px;align-items:center;gap:12px}
+.head{color:#475569;font-weight:700;font-size:14px;padding:0 10px 8px}
+.row{border:1px solid #1f2937;border-radius:12px;margin-bottom:10px;padding:8px 10px 8px 0;cursor:pointer}
+.rank{height:84px;display:flex;align-items:center;justify-content:space-between;padding-left:14px;background:#1f2937;clip-path:polygon(0 0,100% 0,82% 100%,0 100%);font:italic 900 30px system-ui;color:#fff;overflow:hidden}
+.r1 .rank{background:#eab33a}.r2 .rank{background:#8a9aa6}.r3 .rank{background:#b5642b}
+.rank img{height:80px;margin-right:14px}
+.name{font-size:22px;font-weight:700;color:#e2e8f0}
+.sub{color:#8392a8;font-size:14px}.sub i{color:#475569;font-style:normal}
+.reg{justify-self:center;font-weight:800;border-radius:8px;padding:8px 10px;background:#173423;color:#86efac}
+.reg.NA{background:#3b1d22;color:#f87171}.reg.AS{background:#172a44;color:#93c5fd}
+.badges{display:flex;gap:10px;flex-wrap:wrap}
+.badge{text-align:center;font-weight:800;font-size:13px}
+.badge div{width:44px;height:44px;border:2px solid var(--c,#334155);border-radius:50%;display:grid;place-items:center;margin-bottom:3px}
+.badge img{width:24px;height:24px;image-rendering:pixelated}
+.badge span{color:var(--c,#475569)}
+.cols{display:grid;grid-template-columns:repeat(5,minmax(160px,1fr));gap:12px;overflow-x:auto}
+.col{background:#161e2b;border-radius:12px;overflow:hidden}
+.col h2{margin:0;text-align:center;padding:22px 8px;font-size:26px}
+.p{display:flex;align-items:center;gap:10px;background:#263043;border-left:3px solid #e25c6a;margin-top:3px;padding:7px 10px;cursor:pointer;color:#fff}
+.p.NA{border-left-color:#e25c6a}.p.EU{border-left-color:#86efac}.p.AS{border-left-color:#93c5fd}
+.p img{width:40px;height:44px;object-fit:contain}
+.p b{font-weight:500;flex:1;overflow:hidden;text-overflow:ellipsis}
+.p small{color:#64748b;font-size:20px}
+dialog{background:#19212e;color:#e2e8f0;border:1px solid #334155;border-radius:14px;max-width:420px;text-align:center}
+dialog::backdrop{background:#0009}
+.empty{color:#64748b;text-align:center;padding:40px}
+@media(max-width:800px){.head{display:none}.row{grid-template-columns:100px 1fr 56px}.badges{grid-column:1/-1;padding-left:10px}nav{order:3;flex-basis:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo"><img src="icons/logo.png" alt="">SPEARTIERS</div>
+  <nav>
+    <a href="#" data-tab="overall">🏠 Home</a>
+    <a href="#" data-tab="overall">🏆 Rankings</a>
+    <a id="discord" target="_blank" rel="noopener">🎮 Discord</a>
+    <a id="tagger">⬇️ Tier Tagger</a>
+  </nav>
+  <input id="search" placeholder="Search player..." autocomplete="off">
+</header>
+<div class="tabs" id="tabs"></div>
+<main>
+  <div class="bar"><button class="btn" id="infoBtn">ⓘ Information</button><button class="btn" id="ip" hidden></button></div>
+  <div id="view"></div>
+</main>
+</div>
+<dialog id="box"><div id="boxBody"></div><form method="dialog"><button class="btn">Close</button></form></dialog>
+<script>
+const MODES={spearmace:"SpearMace",cartspear:"CartSpear",lightspeedmace:"LightspeedMace"};
+const POINTS={HT1:60,LT1:45,HT2:30,LT2:20,HT3:10,LT3:6,HT4:4,LT4:3,HT5:2,LT5:1};
+const COLORS={HT1:"#E8BA3A",LT1:"#D5B355",HT2:"#C4D3E7",LT2:"#A0A7B2",HT3:"#F89F5A",LT3:"#C67B42",HT4:"#81749A",LT4:"#655B79",HT5:"#8F82A8",LT5:"#655B79"};
+const TITLES=[[150,"Combat Grandmaster"],[100,"Combat Master"],[60,"Combat Ace"],[30,"Combat Specialist"],[12,"Combat Cadet"],[1,"Combat Novice"]];
+const $=id=>document.getElementById(id);
+let players=[],tab="overall";
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function img(src,alt){const e=el("img");e.src=src;e.alt=alt||"";e.loading="lazy";return e}
+const skin=p=>`https://mc-heads.net/body/${encodeURIComponent(p.uuid)}/80`;
+const retired=(p,m)=>(p.retired||[]).includes(m);
+const points=p=>Object.values(p.tiers).reduce((s,t)=>s+(POINTS[t]||0),0);
+const title=n=>(TITLES.find(t=>n>=t[0])||[0,"Rookie"])[1];
+function badge(p,m){
+  const t=p.tiers[m],b=el("div","badge"),c=el("div");
+  b.title=MODES[m];
+  if(t)b.style.setProperty("--c",retired(p,m)?"#A2D6FF":COLORS[t]);
+  c.append(img(`icons/${m}.png`,MODES[m]));
+  b.append(c,el("span","",t?(retired(p,m)?"R":"")+t:"-"));
+  return b;
+}
+function show(p){
+  const body=$("boxBody"),wrap=el("div","badges");
+  wrap.style.justifyContent="center";
+  Object.keys(MODES).forEach(m=>wrap.append(badge(p,m)));
+  body.replaceChildren(img(skin(p)),el("h2","",p.name),el("p","",`${title(points(p))} • ${points(p)} points • ${p.region}`),wrap,el("p"));
+  $("box").showModal();
+}
+function overall(list,all){
+  const out=[];
+  const h=el("div","head");["#","PLAYER","REGION","TIERS"].forEach(x=>h.append(el("div","",x)));out.push(h);
+  list.forEach(p=>{
+    const n=all.indexOf(p)+1,row=el("div","row r"+n),rank=el("div","rank",n+".");
+    rank.append(img(skin(p)));
+    const who=el("div"),sub=el("div","sub","✦ "+title(points(p))+" ");
+    sub.append(el("i","",`(${points(p)} points)`));
+    who.append(el("div","name",p.name),sub);
+    const b=el("div","badges");
+    Object.keys(MODES).sort((a,c)=>(POINTS[p.tiers[c]]||0)-(POINTS[p.tiers[a]]||0)).forEach(m=>b.append(badge(p,m)));
+    row.append(rank,who,el("div","reg "+p.region,p.region),b);
+    row.onclick=()=>show(p);out.push(row);
+  });
+  return out;
+}
+function columns(list){
+  const cols=el("div","cols"),looks=[["#eab33a","#41351f"],["#aab4c0","#323844"],["#d99560","#35271f"],["#b6c2d2","#161e2b"],["#b6c2d2","#161e2b"]];
+  for(let n=1;n<=5;n++){
+    const c=el("div","col"),h=el("h2","",(n<4?"🏆 ":"")+"Tier "+n);
+    h.style.color=looks[n-1][0];h.style.background=looks[n-1][1];c.append(h);
+    list.filter(p=>p.tiers[tab]&&p.tiers[tab].endsWith(String(n))&&!retired(p,tab))
+      .sort((a,b)=>POINTS[b.tiers[tab]]-POINTS[a.tiers[tab]]||a.name.localeCompare(b.name))
+      .forEach(p=>{
+        const r=el("div","p "+p.region);
+        r.append(img(skin(p)),el("b","",p.name),el("small","",p.tiers[tab][0]==="H"?"⏫":"🔼"));
+        r.onclick=()=>show(p);c.append(r);
+      });
+    cols.append(c);
+  }
+  return [cols];
+}
+function render(){
+  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
+  const q=$("search").value.trim().toLowerCase();
+  const all=[...players].sort((a,b)=>points(b)-points(a)||a.name.localeCompare(b.name));
+  const list=all.filter(p=>p.name.toLowerCase().includes(q));
+  $("view").replaceChildren(...(tab==="overall"?overall(list,all):columns(list)));
+  if(!list.length)$("view").append(el("div","empty","No players found."));
+}
+[["overall","Overall"],...Object.entries(MODES)].forEach(([k,label])=>{
+  const b=el("button","tab");b.dataset.tab=k;
+  b.append(k==="overall"?el("span","","🏆"):img(`icons/${k}.png`),document.createTextNode(label));
+  b.onclick=()=>{tab=k;render()};$("tabs").append(b);
+});
+document.querySelectorAll("[data-tab]:not(.tab)").forEach(a=>a.onclick=e=>{e.preventDefault();tab=a.dataset.tab;render()});
+$("search").oninput=render;
+$("infoBtn").onclick=()=>{
+  $("boxBody").replaceChildren(el("h2","","Information"),el("p","","Join our Discord, link your account with /verify and join a queue to get tested."),
+    el("p","","Points: "+Object.entries(POINTS).map(([t,n])=>`${t} ${n}`).join(" · ")));
+  $("box").showModal();
+};
+// The download link follows from the GitHub Pages address: owner.github.io/repo
+const owner=location.hostname.split(".")[0],repo=location.pathname.split("/")[1]||location.hostname;
+$("tagger").href=`https://github.com/${owner}/${repo}/releases/latest/download/speartiers-tagger.jar`;
+const get=f=>fetch(`${f}?t=${Math.floor(Date.now()/60000)}`).then(r=>r.json());
+get("config.json").then(c=>{
+  $("discord").href=c.discordInvite;
+  if(c.serverIp){const b=$("ip");b.hidden=false;b.textContent="SERVER IP: "+c.serverIp;b.onclick=()=>navigator.clipboard.writeText(c.serverIp)}
+});
+get("data/tiers.json").then(d=>{players=d.players;render()}).catch(()=>{$("view").textContent="Could not load the rankings."});
+render();
+</script>
+</body>
+</html>

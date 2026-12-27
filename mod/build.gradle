@@ -1,0 +1,35 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version '1.14-SNAPSHOT'
+}
+
+version = '1.0.0'
+base { archivesName = 'speartiers-tagger' }
+
+repositories {
+    maven { url = 'https://maven.terraformersmc.com/releases/' }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    modCompileOnly("com.terraformersmc:modmenu:${modmenu_version}") { transitive = false }
+}
+
+// On GitHub this fills in your own website address automatically.
+def repo = System.getenv('GITHUB_REPOSITORY') ?: 'yourname/speartiers'
+def parts = repo.split('/')
+def dataUrl = "https://${parts[0].toLowerCase()}.github.io/${parts[1]}/data/tiers.json".toString()
+
+processResources {
+    inputs.property 'dataUrl', dataUrl
+    filesMatching('speartiers-url.txt') { expand(dataUrl: dataUrl) }
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+tasks.withType(JavaCompile).configureEach { options.release = 21 }

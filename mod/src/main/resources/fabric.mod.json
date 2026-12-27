@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "speartiers",
+  "version": "1.0.0",
+  "name": "SpearTiers Tagger",
+  "description": "Shows SpearTiers above player heads and in the tab list.",
+  "icon": "assets/speartiers/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.speartiers.tagger.SpearTiers"],
+    "modmenu": ["com.speartiers.tagger.ModMenuHook"]
+  },
+  "mixins": ["speartiers.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.2",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "recommends": { "modmenu": "*" }
+}

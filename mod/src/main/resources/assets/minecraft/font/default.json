@@ -1,0 +1,7 @@
+{
+  "providers": [
+    { "type": "bitmap", "file": "speartiers:spearmace.png", "ascent": 8, "height": 8, "chars": ["\uE9A1"] },
+    { "type": "bitmap", "file": "speartiers:cartspear.png", "ascent": 8, "height": 8, "chars": ["\uE9A2"] },
+    { "type": "bitmap", "file": "speartiers:lightspeedmace.png", "ascent": 8, "height": 8, "chars": ["\uE9A3"] }
+  ]
+}

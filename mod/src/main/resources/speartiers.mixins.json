@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.speartiers.tagger.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["PlayerMixin", "PlayerTabOverlayMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
