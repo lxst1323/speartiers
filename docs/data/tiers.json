@@ -17,6 +17,15 @@
     "spearmace": "LT3"
    },
    "retired": []
+  },
+  {
+   "uuid": "99dadfc9d50c4d508b5bbb43d83bb5eb",
+   "name": "Solvixion",
+   "region": "EU",
+   "tiers": {
+    "spearmace": "HT3"
+   },
+   "retired": []
   }
  ]
 }
