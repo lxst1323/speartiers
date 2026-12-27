@@ -1,6 +1,15 @@
 {
  "players": [
   {
+   "uuid": "66af72fd7ccb4639a525751ff5d4f3d0",
+   "name": "1yrs_",
+   "region": "EU",
+   "tiers": {
+    "spearmace": "HT3"
+   },
+   "retired": []
+  },
+  {
    "uuid": "887b3684fb9b4ca48a54005b13a608bb",
    "name": "GameMaxYT",
    "region": "EU",
