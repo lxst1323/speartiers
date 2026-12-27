@@ -1,3 +1,22 @@
 {
- "players": []
+ "players": [
+  {
+   "uuid": "887b3684fb9b4ca48a54005b13a608bb",
+   "name": "GameMaxYT",
+   "region": "EU",
+   "tiers": {
+    "spearmace": "LT3"
+   },
+   "retired": []
+  },
+  {
+   "uuid": "6546c3c77d7f4b9eb201617e01366ccb",
+   "name": "lxstwind",
+   "region": "EU",
+   "tiers": {
+    "spearmace": "LT3"
+   },
+   "retired": []
+  }
+ ]
 }
