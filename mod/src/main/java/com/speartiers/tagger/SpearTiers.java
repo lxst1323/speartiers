@@ -33,6 +33,11 @@ public class SpearTiers implements ClientModInitializer {
     private static volatile long lastFetch = 0;
     private static final HttpClient HTTP = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
     private static String dataUrl = "";
+    private static volatile String status = "Loading tiers...";
+
+    public static String status() {
+        return status;
+    }
 
     @Override
     public void onInitializeClient() {
@@ -53,10 +58,16 @@ public class SpearTiers implements ClientModInitializer {
                 .timeout(Duration.ofSeconds(10)).GET().build();
         HTTP.sendAsync(request, HttpResponse.BodyHandlers.ofString())
                 .thenAccept(response -> {
-                    if (response.statusCode() == 200) parse(response.body());
+                    if (response.statusCode() == 200) {
+                        parse(response.body());
+                        status = "Loaded " + byUuid.size() + " tested players";
+                    } else {
+                        status = "Website error " + response.statusCode();
+                    }
                 })
                 .exceptionally(e -> {
                     LOGGER.warn("Could not download tiers", e);
+                    status = "Could not load the tiers";
                     return null;
                 });
     }

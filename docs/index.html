@@ -16,10 +16,16 @@ nav{display:flex;flex-wrap:wrap;gap:22px;flex:1;justify-content:center}
 nav a{color:#94a3b8;text-decoration:none;font-weight:600}
 nav a:hover{color:#fff}
 input{background:#1a2230;border:1px solid #2a3547;border-radius:20px;color:#fff;padding:9px 16px;font:inherit;min-width:0}
+ .search{position:relative}.search input{width:250px;max-width:100%}
+#hits{position:absolute;top:calc(100% + 6px);left:0;right:0;max-height:300px;overflow-y:auto;background:#19212e;border:1px solid #334155;border-radius:12px;z-index:5}
+#hits div{display:flex;align-items:center;gap:10px;padding:8px 12px;cursor:pointer;color:#e2e8f0}
+#hits div:hover,#hits div.sel{background:#263043}
+#hits img{width:24px;height:32px;object-fit:contain}
+#hits .none{color:#f87171;cursor:default}
 .tabs{display:flex;gap:6px;margin-top:42px;overflow-x:auto}
 .tab{background:none;border:1px solid #1f2937;border-bottom:3px solid transparent;border-radius:14px 14px 0 0;color:#64748b;padding:10px 20px;cursor:pointer;font:600 15px system-ui;min-width:110px}
 .tab.on{background:#19212e;color:#fff;border-bottom-color:#fff}
-.tab img,.tab span{display:block;margin:0 auto 4px;width:28px;height:28px;font-size:22px;image-rendering:pixelated}
+.tab img,.tab span{display:block;margin:0 auto 4px;width:34px;height:34px;font-size:22px;image-rendering:pixelated}
 main{border:1px solid #1f2937;border-radius:0 14px 14px 14px;background:#121924;padding:20px;min-height:320px}
 .bar{display:flex;justify-content:flex-end;gap:12px;margin-bottom:18px;flex-wrap:wrap}
 .btn{background:#1f2937;border:0;color:#e2e8f0;border-radius:8px;padding:10px 16px;cursor:pointer;font:600 14px system-ui}
@@ -36,7 +42,7 @@ main{border:1px solid #1f2937;border-radius:0 14px 14px 14px;background:#121924;
 .badges{display:flex;gap:10px;flex-wrap:wrap}
 .badge{text-align:center;font-weight:800;font-size:13px}
 .badge div{width:44px;height:44px;border:2px solid var(--c,#334155);border-radius:50%;display:grid;place-items:center;margin-bottom:3px}
-.badge img{width:24px;height:24px;image-rendering:pixelated}
+.badge img{width:32px;height:32px;image-rendering:pixelated}
 .badge span{color:var(--c,#475569)}
 .cols{display:grid;grid-template-columns:repeat(5,minmax(160px,1fr));gap:12px;overflow-x:auto}
 .col{background:#161e2b;border-radius:12px;overflow:hidden}
@@ -62,7 +68,7 @@ dialog::backdrop{background:#0009}
     <a id="discord" target="_blank" rel="noopener">🎮 Discord</a>
     <a id="tagger">⬇️ Tier Tagger</a>
   </nav>
-  <input id="search" placeholder="Search player..." autocomplete="off">
+  <div class="search"><input id="search" placeholder="Search player..." autocomplete="off" maxlength="16"><div id="hits" hidden></div></div>
 </header>
 <div class="tabs" id="tabs"></div>
 <main>
@@ -133,9 +139,8 @@ function columns(list){
 }
 function render(){
   document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
-  const q=$("search").value.trim().toLowerCase();
   const all=[...players].sort((a,b)=>points(b)-points(a)||a.name.localeCompare(b.name));
-  const list=all.filter(p=>p.name.toLowerCase().includes(q));
+  const list=all;
   $("view").replaceChildren(...(tab==="overall"?overall(list,all):columns(list)));
   if(!list.length)$("view").append(el("div","empty","No players found."));
 }
@@ -145,7 +150,30 @@ function render(){
   b.onclick=()=>{tab=k;render()};$("tabs").append(b);
 });
 document.querySelectorAll("[data-tab]:not(.tab)").forEach(a=>a.onclick=e=>{e.preventDefault();tab=a.dataset.tab;render()});
-$("search").oninput=render;
+let sel=-1,matches=[];
+function hits(enter){
+  const q=$("search").value.trim().toLowerCase(),box=$("hits");
+  matches=q?players.filter(p=>p.name.toLowerCase().startsWith(q)).sort((a,b)=>a.name.localeCompare(b.name)):[];
+  if(sel>=matches.length)sel=-1;
+  box.replaceChildren(...matches.map((p,i)=>{
+    const d=el("div",i===sel?"sel":"");d.append(img(skin(p)),el("span","",p.name));
+    d.onclick=()=>open(p);return d;
+  }));
+  if(q&&!matches.length)box.append(el("div","none",enter?"Unknown player: this player has not been tested.":"No tested player starts with this."));
+  box.hidden=!q;
+}
+function open(p){$("hits").hidden=true;$("search").value=p.name;sel=-1;show(p)}
+$("search").oninput=()=>{sel=-1;hits()};
+$("search").onfocus=()=>hits();
+$("search").onkeydown=e=>{
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();const n=matches.length;if(n){sel=(sel+(e.key==="ArrowDown"?1:sel<0?0:-1)+n)%n;hits()}}
+  else if(e.key==="Escape")$("hits").hidden=true;
+  else if(e.key==="Enter"){
+    const q=$("search").value.trim().toLowerCase(),p=matches[sel]||matches.find(x=>x.name.toLowerCase()===q)||(matches.length===1?matches[0]:null);
+    if(p)open(p);else if(q){matches=[];$("hits").replaceChildren(el("div","none","Unknown player: this player has not been tested."));$("hits").hidden=false}
+  }
+};
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))$("hits").hidden=true});
 $("infoBtn").onclick=()=>{
   $("boxBody").replaceChildren(el("h2","","Information"),el("p","","Join our Discord, link your account with /verify and join a queue to get tested."),
     el("p","","Points: "+Object.entries(POINTS).map(([t,n])=>`${t} ${n}`).join(" · ")));

@@ -135,6 +135,7 @@ public class ConfigScreen extends Screen {
             }
         } else if (tab == Tab.SETTINGS) {
             graphics.drawCenteredString(font, searchResult, width / 2, 32 + 8 * 22 + 2, 0xFFFFFFFF);
+            graphics.drawCenteredString(font, SpearTiers.status(), width / 2, height - 36, 0xFFAAAAAA);
         }
     }
 
