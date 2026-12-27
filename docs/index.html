@@ -179,10 +179,10 @@ $("infoBtn").onclick=()=>{
     el("p","","Points: "+Object.entries(POINTS).map(([t,n])=>`${t} ${n}`).join(" · ")));
   $("box").showModal();
 };
-// The download link follows from the GitHub Pages address: owner.github.io/repo
-const owner=location.hostname.split(".")[0],repo=location.pathname.split("/")[1]||location.hostname;
-$("tagger").href=`https://github.com/${owner}/${repo}/releases/latest/download/speartiers-tagger.jar`;
-const get=f=>fetch(`${f}?t=${Math.floor(Date.now()/60000)}`).then(r=>r.json());
+// Always read the live files from GitHub Pages, so a copy on another host (like Vercel) stays up to date.
+const LIVE="https://lxst1323.github.io/speartiers/";
+$("tagger").href="https://github.com/lxst1323/speartiers/releases/latest/download/speartiers-tagger.jar";
+const get=f=>fetch(`${LIVE}${f}?t=${Math.floor(Date.now()/60000)}`).then(r=>{if(!r.ok)throw r.status;return r.json()});
 get("config.json").then(c=>{
   $("discord").href=c.discordInvite;
   if(c.serverIp){const b=$("ip");b.hidden=false;b.textContent="SERVER IP: "+c.serverIp;b.onclick=()=>navigator.clipboard.writeText(c.serverIp)}
