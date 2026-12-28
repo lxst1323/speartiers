@@ -10,6 +10,15 @@
    "retired": []
   },
   {
+   "uuid": "9c3130830d4c479fb453a245dcb6a659",
+   "name": "Epstein",
+   "region": "EU",
+   "tiers": {
+    "spearmace": "LT3"
+   },
+   "retired": []
+  },
+  {
    "uuid": "887b3684fb9b4ca48a54005b13a608bb",
    "name": "GameMaxYT",
    "region": "EU",
