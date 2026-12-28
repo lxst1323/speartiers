@@ -29,6 +29,15 @@
    "retired": []
   },
   {
+   "uuid": "06ec3577329945fabbdf613b1f86c8ab",
+   "name": "ItzRealMe",
+   "region": "EU",
+   "tiers": {
+    "spearmace": "LT3"
+   },
+   "retired": []
+  },
+  {
    "uuid": "6546c3c77d7f4b9eb201617e01366ccb",
    "name": "lxstwind",
    "region": "EU",
