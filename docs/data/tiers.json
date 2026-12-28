@@ -47,6 +47,15 @@
    "retired": []
   },
   {
+   "uuid": "7d63a7909dab415095feb96a37be1d1b",
+   "name": "Rank_Zero",
+   "region": "EU",
+   "tiers": {
+    "spearmace": "LT4"
+   },
+   "retired": []
+  },
+  {
    "uuid": "99dadfc9d50c4d508b5bbb43d83bb5eb",
    "name": "Solvixion",
    "region": "EU",
