@@ -14,7 +14,8 @@
    "name": "GameMaxYT",
    "region": "EU",
    "tiers": {
-    "spearmace": "LT3"
+    "spearmace": "LT3",
+    "cartspear": "LT3"
    },
    "retired": []
   },
@@ -41,7 +42,8 @@
    "name": "Solvixion",
    "region": "EU",
    "tiers": {
-    "spearmace": "HT3"
+    "spearmace": "HT3",
+    "lightspeedmace": "LT3"
    },
    "retired": []
   }
