@@ -38,6 +38,15 @@
    "retired": []
   },
   {
+   "uuid": "30353229c9234fa68aa8a753b401905f",
+   "name": "PoseidonYTMC",
+   "region": "EU",
+   "tiers": {
+    "spearmace": "HT5"
+   },
+   "retired": []
+  },
+  {
    "uuid": "99dadfc9d50c4d508b5bbb43d83bb5eb",
    "name": "Solvixion",
    "region": "EU",
