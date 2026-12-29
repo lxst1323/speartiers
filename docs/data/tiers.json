@@ -73,7 +73,8 @@
    "region": "EU",
    "tiers": {
     "spearmace": "HT3",
-    "lightspeedmace": "LT3"
+    "lightspeedmace": "LT3",
+    "cartspear": "LT4"
    },
    "retired": []
   }
