@@ -25,7 +25,9 @@
    "name": "ikbenietkeyon_",
    "region": "EU",
    "tiers": {
-    "spearmace": "LT3"
+    "spearmace": "LT3",
+    "lightspeedmace": "HT4",
+    "cartspear": "LT3"
    },
    "retired": []
   },
@@ -35,6 +37,15 @@
    "region": "EU",
    "tiers": {
     "spearmace": "LT3"
+   },
+   "retired": []
+  },
+  {
+   "uuid": "6be80e5f75f9472e8db693dbe9ef8139",
+   "name": "NightvexonYT",
+   "region": "EU",
+   "tiers": {
+    "cartspear": "LT5"
    },
    "retired": []
   },
