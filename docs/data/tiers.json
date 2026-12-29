@@ -15,7 +15,8 @@
    "region": "EU",
    "tiers": {
     "spearmace": "LT3",
-    "cartspear": "LT3"
+    "cartspear": "LT3",
+    "lightspeedmace": "LT3"
    },
    "retired": []
   },
