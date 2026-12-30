@@ -27,6 +27,7 @@ input{background:#1a2230;border:1px solid #2a3547;border-radius:20px;color:#fff;
 .tab.on{background:#19212e;color:#fff;border-bottom-color:#fff}
 .tab img,.tab span{display:block;margin:0 auto 4px;width:34px;height:34px;font-size:22px;image-rendering:pixelated}
 main{border:1px solid #1f2937;border-radius:0 14px 14px 14px;background:#121924;padding:20px;min-height:320px}
+.bar[hidden]{display:none}
 .bar{display:flex;justify-content:flex-end;gap:12px;margin-bottom:18px;flex-wrap:wrap}
 .btn{background:#1f2937;border:0;color:#e2e8f0;border-radius:8px;padding:10px 16px;cursor:pointer;font:600 14px system-ui}
 .head,.row{display:grid;grid-template-columns:120px 1fr 80px 300px;align-items:center;gap:12px}
@@ -55,7 +56,17 @@ main{border:1px solid #1f2937;border-radius:0 14px 14px 14px;background:#121924;
 dialog{background:#19212e;color:#e2e8f0;border:1px solid #334155;border-radius:14px;max-width:420px;text-align:center}
 dialog::backdrop{background:#0009}
 .empty{color:#64748b;text-align:center;padding:40px}
-@media(max-width:800px){.head{display:none}.row{grid-template-columns:100px 1fr 56px}.badges{grid-column:1/-1;padding-left:10px}nav{order:3;flex-basis:100%}}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.tg h2{margin:0 0 10px;font-size:30px;color:#fff}
+.facts{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.facts div{flex:1;min-width:120px;background:#19212e;border:1px solid #1f2937;border-radius:12px;padding:12px}
+.facts small{display:block;color:#64748b;font-weight:700}.facts b{color:#fff;font-size:18px}
+.dl{display:inline-block;background:#fbbf24;color:#1a1205;font-weight:800;text-decoration:none;border-radius:10px;padding:14px 28px}
+.dl:hover{background:#fcd34d}
+.prev{background:#161e2b;border:1px solid #1f2937;border-radius:14px;padding:28px}
+.prev div{display:flex;align-items:center;gap:8px;background:#263043;border-left:3px solid #86efac;margin-top:4px;padding:9px 12px;color:#fff}
+.prev img{width:22px;height:22px;image-rendering:pixelated}
+@media(max-width:800px){.tg{grid-template-columns:1fr}.head{display:none}.row{grid-template-columns:100px 1fr 56px}.badges{grid-column:1/-1;padding-left:10px}nav{order:3;flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -66,7 +77,7 @@ dialog::backdrop{background:#0009}
     <a href="#" data-tab="overall">🏠 Home</a>
     <a href="#" data-tab="overall">🏆 Rankings</a>
     <a id="discord" target="_blank" rel="noopener">🎮 Discord</a>
-    <a id="tagger">⬇️ Tier Tagger</a>
+    <a href="#" data-tab="tagger">⬇️ Tier Tagger</a>
   </nav>
   <div class="search"><input id="search" placeholder="Search player..." autocomplete="off" maxlength="16"><div id="hits" hidden></div></div>
 </header>
@@ -137,7 +148,19 @@ function columns(list){
   }
   return [cols];
 }
+const JAR="https://github.com/lxst1323/speartiers/releases/latest/download/speartiers-tagger.jar";
+function taggerPage(){
+  const g=el("div","tg");
+  const tag=(t,m,n)=>`<div><img src="icons/${m}.png" alt=""><b style="color:${COLORS[t]}">${t}</b> | ${n}</div>`;
+  g.innerHTML=`<section><h2>Tier Tagger</h2><p>See every player's SpearTiers rank right on their name tag and in the tab list. Tiers come straight from the rankings on this site.</p>
+  <div class="facts"><div><small>MINECRAFT</small><b>1.21.11</b></div><div><small>MOD LOADER</small><b>Fabric</b></div><div><small>REQUIRES</small><b>Fabric API</b></div></div>
+  <a class="dl" href="${JAR}">⬇️ Download</a><p>Put the file in your <b>mods</b> folder and restart Minecraft.</p></section>
+  <section class="prev">${tag("HT1","spearmace","Steve")}${tag("LT2","cartspear","Alex")}${tag("HT3","lightspeedmace","Herobrine")}${tag("LT4","spearmace","Creeper")}</section>`;
+  return [g];
+}
 function render(){
+  document.querySelector(".bar").hidden=tab==="tagger";
+  if(tab==="tagger"){document.querySelectorAll(".tab").forEach(b=>b.classList.remove("on"));$("view").replaceChildren(...taggerPage());return}
   document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
   const all=[...players].sort((a,b)=>points(b)-points(a)||a.name.localeCompare(b.name));
   const list=all;
@@ -181,7 +204,6 @@ $("infoBtn").onclick=()=>{
 };
 // Always read the live files straight from the GitHub repo, so every copy of the site stays up to date.
 const LIVE="https://raw.githubusercontent.com/lxst1323/speartiers/main/docs/";
-$("tagger").href="https://github.com/lxst1323/speartiers/releases/latest/download/speartiers-tagger.jar";
 const get=f=>fetch(`${LIVE}${f}?t=${Math.floor(Date.now()/60000)}`).then(r=>{if(!r.ok)throw r.status;return r.json()});
 get("config.json").then(c=>{
   $("discord").href=c.discordInvite;
