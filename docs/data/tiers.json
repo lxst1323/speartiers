@@ -32,6 +32,15 @@
    "retired": []
   },
   {
+   "uuid": "61f3805af4f14eb0b77852af43355341",
+   "name": "KleineAap21",
+   "region": "EU",
+   "tiers": {
+    "spearmace": "HT4"
+   },
+   "retired": []
+  },
+  {
    "uuid": "6546c3c77d7f4b9eb201617e01366ccb",
    "name": "lxstwind",
    "region": "EU",
