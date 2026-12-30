@@ -72,7 +72,8 @@
    "name": "Rank_Zero",
    "region": "EU",
    "tiers": {
-    "spearmace": "LT4"
+    "spearmace": "LT4",
+    "lightspeedmace": "LT4"
    },
    "retired": []
   },
