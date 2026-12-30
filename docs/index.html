@@ -179,8 +179,8 @@ $("infoBtn").onclick=()=>{
     el("p","","Points: "+Object.entries(POINTS).map(([t,n])=>`${t} ${n}`).join(" · ")));
   $("box").showModal();
 };
-// Always read the live files from GitHub Pages, so a copy on another host (like Vercel) stays up to date.
-const LIVE="https://lxst1323.github.io/speartiers/";
+// Always read the live files straight from the GitHub repo, so every copy of the site stays up to date.
+const LIVE="https://raw.githubusercontent.com/lxst1323/speartiers/main/docs/";
 $("tagger").href="https://github.com/lxst1323/speartiers/releases/latest/download/speartiers-tagger.jar";
 const get=f=>fetch(`${LIVE}${f}?t=${Math.floor(Date.now()/60000)}`).then(r=>{if(!r.ok)throw r.status;return r.json()});
 get("config.json").then(c=>{
