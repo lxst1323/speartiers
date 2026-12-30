@@ -20,7 +20,7 @@ dependencies {
 // On GitHub this fills in your own website address automatically.
 def repo = System.getenv('GITHUB_REPOSITORY') ?: 'yourname/speartiers'
 def parts = repo.split('/')
-def dataUrl = "https://${parts[0].toLowerCase()}.github.io/${parts[1]}/data/tiers.json".toString()
+def dataUrl = "https://raw.githubusercontent.com/${parts[0]}/${parts[1]}/main/docs/data/tiers.json".toString()
 
 processResources {
     inputs.property 'dataUrl', dataUrl
