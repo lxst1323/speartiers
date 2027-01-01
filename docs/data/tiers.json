@@ -19,6 +19,15 @@
    "retired": []
   },
   {
+   "uuid": "c45e0962ed4d4eeaa630cc7acfd0be5e",
+   "name": "Axio_1",
+   "region": "EU",
+   "tiers": {
+    "spearmace": "HT5"
+   },
+   "retired": []
+  },
+  {
    "uuid": "887b3684fb9b4ca48a54005b13a608bb",
    "name": "GameMaxYT",
    "region": "EU",
